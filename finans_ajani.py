@@ -42,6 +42,7 @@ INTEREST_EXTRA_QUERIES = {
 }
 
 TITLE_SIMILARITY_THRESHOLD = 0.65
+GOOGLE_NEWS_DELAY = 1.5
 
 
 class TextExtractor(HTMLParser):
@@ -278,6 +279,7 @@ def collect_items(interests, extra_sources, repo, token):
         except Exception as exc:
             log(f"Google Haberler hatası ({interest}): {exc}")
             status_lines.append(f"- Google Haberler ({interest}): Hata ({exc})")
+        time.sleep(GOOGLE_NEWS_DELAY)
 
         for extra_q, lang in INTEREST_EXTRA_QUERIES.get(interest, []):
             extra_url = build_google_news_url(extra_q, lang=lang)
@@ -289,6 +291,7 @@ def collect_items(interests, extra_sources, repo, token):
             except Exception as exc:
                 log(f"Google Haberler EN hatası ({extra_q}): {exc}")
                 status_lines.append(f"- Google Haberler EN ({extra_q}): Hata ({exc})")
+            time.sleep(GOOGLE_NEWS_DELAY)
 
     log(f"{gn_topic_count} madde alındı (Google Haberler - İlgi alanları)")
     status_lines.append(f"- Google Haberler (İlgi alanları): {gn_topic_count} madde")
@@ -306,6 +309,7 @@ def collect_items(interests, extra_sources, repo, token):
         except Exception as exc:
             log(f"Google Haberler BIST Grup {idx} hatası: {exc}")
             status_lines.append(f"- Google Haberler (BIST Grup {idx}): Hata ({exc})")
+        time.sleep(GOOGLE_NEWS_DELAY)
     log(f"{gn_bist_count} madde alındı (Google Haberler - 15 BIST şirketi)")
     status_lines.append(f"- Google Haberler (15 BIST şirketi): {gn_bist_count} madde")
 
